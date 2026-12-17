@@ -39,6 +39,34 @@ a{color:var(--blue)}
 button,input,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.qh{background:var(--card);border:1px solid #CFE0FB;border-left:4px solid var(--blue);border-radius:12px;padding:0 14px;margin:0 0 16px;box-shadow:var(--sh)}
+.qh summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:46px;display:flex;align-items:center;gap:8px;list-style:none}
+.qh summary::-webkit-details-marker{display:none}
+.qh summary::before{content:"?";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;flex:none}
+.qh summary::after{content:"Show";margin-left:auto;font-size:12.5px;font-weight:600;color:var(--blue)}
+.qh[open] summary::after{content:"Hide"}
+.qh ol{margin:0 0 8px;padding-left:20px;display:grid;gap:4px;font-size:14.5px}
+.qh a{display:inline-flex;align-items:center;min-height:40px;font-weight:600;font-size:14px}
+.linkb{border:0;background:none;padding:0;font:inherit;color:var(--blue);font-weight:600;text-decoration:underline;cursor:pointer;min-height:32px}
+.gcta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--deep);color:#fff;border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.gcta div{flex:1;min-width:180px}.gcta b{display:block;font-size:16px}.gcta span{font-size:13.5px;color:#C9D6EA}
+.gcta .btn.solid{margin:0;background:#fff;color:var(--deep);border-color:#fff;min-height:44px}
+.gcta .x{color:#C9D6EA}
+.gcta[hidden]{display:none}
+.gintro .gjump{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.gjump button{min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:600 13px Inter,system-ui,sans-serif;color:var(--deep);cursor:pointer}
+.gsteps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.gstep{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;scroll-margin-top:120px}
+@media(min-width:760px){.gstep{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.gstep h2{margin:6px 0 8px;font-size:19px;color:var(--deep)}.gstep h2:focus{outline:none}
+.gn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:14px}
+.gl{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.gtip{margin:10px 0 0;font-size:13.5px;color:var(--mute);background:var(--bg);border-radius:10px;padding:8px 12px}
+.gtxt .btn{margin:12px 0 0;min-height:44px}
+.gimg{margin:0;display:grid;gap:10px;justify-items:center}
+.gimg img{width:100%;max-width:340px;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(20,43,74,.10);background:var(--bg)}
+</style>
 <style>.ainote{margin:0;padding:6px 12px;font-size:11.5px;line-height:1.4;color:var(--mute);background:var(--bg);border-top:1px solid var(--line)}.ainote[hidden]{display:none}</style>
 </head>
 <body>
@@ -156,7 +184,7 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 .plan li span{color:var(--blue);white-space:nowrap}
 </style>
 <nav class="bnav" aria-label="Main"><a href="#dash" data-g="dash"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></a><a href="#cgpa" data-g="acad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span>Academics</span></a><a href="#study" data-g="study"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Study</span></a><a href="#budget" data-g="fin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M16 15h2"/></svg><span>Finance</span></a><button type="button" id="bMore" aria-haspopup="dialog" aria-controls="more"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>More</span></button></nav>
-<div class="sheet" id="more" hidden role="dialog" aria-modal="true" aria-labelledby="moreT"><div><div class="ch2"><h2 id="moreT">More</h2><button type="button" class="x" id="bMoreX" aria-label="Close">×</button></div><div class="sl"><button type="button" data-buddy><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>AI Study Buddy<small>Ask about your studies, CGPA or money</small></span></button><a href="#opps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Resources<small>Scholarships, SIWES, CV and interviews</small></span></a><a href="#set"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Profile and settings<small>Your course, level and data backup</small></span></a><a href="#home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home<small>What CampusMate does and how to install it</small></span></a><a href="#about"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About and contact<small>Help, privacy and contact</small></span></a></div></div></div>
+<div class="sheet" id="more" hidden role="dialog" aria-modal="true" aria-labelledby="moreT"><div><div class="ch2"><h2 id="moreT">More</h2><button type="button" class="x" id="bMoreX" aria-label="Close">×</button></div><div class="sl"><a href="#guide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>How to use CampusMate<small>A 2-minute guide with pictures</small></span></a><button type="button" data-buddy><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>AI Study Buddy<small>Ask about your studies, CGPA or money</small></span></button><a href="#opps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Resources<small>Scholarships, SIWES, CV and interviews</small></span></a><a href="#set"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Profile and settings<small>Your course, level and data backup</small></span></a><a href="#home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home<small>What CampusMate does and how to install it</small></span></a><a href="#about"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About and contact<small>Help, privacy and contact</small></span></a></div></div></div>
 <main class="wrap" id="main" tabindex="-1">
 
 <section class="view" id="v-home" aria-labelledby="h-home" hidden>
@@ -165,7 +193,7 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 <p class="eyebrow2">For Nigerian university and polytechnic students</p>
 <h1 id="h-home">Your whole semester, organised in one free app</h1>
 <p>Track your CGPA, make your allowance last, prepare for exams and never miss a lecture or deadline. No sign-up, no wasted data, and your details stay on your phone.</p>
-<div class="btns"><a class="btn light" href="#dash">Open my dashboard</a><a class="btn outline-light" href="#cgpa">Calculate my CGPA</a></div>
+<div class="btns"><a class="btn light" href="#dash">Open my dashboard</a><a class="btn outline-light" href="#cgpa">Calculate my CGPA</a><a class="btn outline-light" href="#guide">See how it works</a></div>
 <ul class="chips"><li>Free</li><li>No sign-up</li><li>Works on any phone</li><li>Private to you</li></ul>
 </div>
 <div class="hcard" aria-hidden="true">
@@ -227,12 +255,14 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 </section>
 
 <section class="view" id="v-dash" aria-labelledby="h-dash" hidden>
+<details class="qh"><summary>How to use this page</summary><ol><li>Your day at a glance: CGPA, lectures, deadlines and money.</li><li>Use the quick buttons to add an assignment, lecture, exam, spending or notes in one tap.</li><li>Check it every morning.</li></ol><a href="#guide" data-gstep="g-dash">See the picture guide</a></details>
 <div class="dhead">
 <div><h1 id="h-dash"><span id="greet">Welcome</span></h1><p class="note" id="dDate" style="margin:2px 0 0"></p></div>
 <label class="f nm" for="uName">Your first name<input class="in" id="uName" placeholder="Chioma" maxlength="24" autocomplete="given-name"></label>
 </div>
 <div class="rmd" id="rmd" hidden><div><b>Reminders</b><small id="rmdTxt">Get a notification for exams and assignment deadlines. CampusMate checks when you open it and every 15 minutes while it is open.</small></div><button type="button" class="btn" id="rmdBtn">Turn on reminders</button></div>
 <div id="dRem"></div>
+<div class="gcta" id="gCta" hidden><div><b>New to CampusMate?</b><span>Learn how it works in 2 minutes, with pictures.</span></div><a class="btn solid" href="#guide">Show me how</a><button type="button" class="x" id="gCtaX" aria-label="Hide this tip">×</button></div>
 <a class="remlink" href="#rem">Open the reminder centre</a>
 <div class="qa" aria-label="Quick actions"><a href="#tasks" data-focus="aTitle"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></i>Add assignment</a><a href="#tt" data-focus="tCode"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Add lecture</a><a href="#study" data-focus="eCourse"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i>Add exam</a><a href="#budget" data-focus="spName"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></i>Record spending</a><a href="#cards" data-focus="nCourse"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></i>Add notes</a><button type="button" data-openbuddy><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></i>Ask AI Study Buddy</button></div>
 <div class="dgrid six">
@@ -260,6 +290,7 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 </section>
 
 <section class="view" id="v-tasks" aria-labelledby="h-tasks" hidden>
+<details class="qh"><summary>How to use this page</summary><ol><li>Type the assignment, choose its course and due date, and tap Add.</li><li>Change its status as you work on it.</li><li>Overdue and due-soon assignments show on your Dashboard.</li></ol><a href="#guide" data-gstep="g-dash">See the picture guide</a></details>
 <div class="cols">
 <div>
 <div class="card">
@@ -291,6 +322,7 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 </section>
 
 <section class="view" id="v-tt" aria-labelledby="h-tt" hidden>
+<details class="qh"><summary>How to use this page</summary><ol><li>Enter the course code, day, start and end time.</li><li>Tap <b>+ Add class</b>. Add each weekly lecture once.</li><li>Today's lectures then appear on your Dashboard.</li></ol><a href="#guide" data-gstep="g-tt">See the picture guide</a></details>
 <div class="cols">
 <div>
 <div class="card">
@@ -406,6 +438,7 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 </section>
 
 <section class="view" id="v-cgpa" aria-labelledby="h-cgpa" hidden>
+<details class="qh"><summary>How to use this page</summary><ol><li>Type each course code, its units, and choose your grade.</li><li>Tap <b>+ Add course</b> for more courses and <b>+ Add semester</b> for a new semester.</li><li>Your GPA, CGPA and class update as you type. Tap <b>Try an example</b> to see how it works.</li></ol><a href="#guide" data-gstep="g-cgpa">See the picture guide</a></details>
 <div class="cols">
 <div>
 <div class="card">
@@ -485,6 +518,7 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 </section>
 
 <section class="view" id="v-budget" aria-labelledby="h-budget" hidden>
+<details class="qh"><summary>How to use this page</summary><ol><li>Enter your allowance and the date of your next allowance.</li><li>Add fixed costs like transport and data.</li><li>Log what you spend. CampusMate shows how much you can spend each day.</li></ol><a href="#guide" data-gstep="g-money">See the picture guide</a></details>
 <div class="cols">
 <div>
 <div class="card">
@@ -569,6 +603,7 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 </section>
 
 <section class="view" id="v-study" aria-labelledby="h-study" hidden>
+<details class="qh"><summary>How to use this page</summary><ol><li>Add each exam with its date, then tap <b>+ Add exam</b>.</li><li>Open <b>Topics</b> under an exam and add what you must read.</li><li>Follow today's reading plan and tick topics as you finish them.</li></ol><a href="#guide" data-gstep="g-exam">See the picture guide</a></details>
 <div class="cols">
 <div>
 <div class="card">
@@ -613,6 +648,7 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 </section>
 
 <section class="view" id="v-att" aria-labelledby="h-att" hidden>
+<details class="qh"><summary>How to use this page</summary><ol><li>Enter the minimum attendance your school requires, for example 75.</li><li>Each day, tap <b>Attended</b> or <b>Missed</b> for today's lectures.</li><li>To record an older lecture, type the course and date below.</li></ol><a href="#guide" data-gstep="g-att">See the picture guide</a></details>
 <div class="cols">
 <div>
 <div class="card">
@@ -645,6 +681,7 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 </section>
 
 <section class="view" id="v-cal" aria-labelledby="h-cal" hidden>
+<details class="qh"><summary>How to use this page</summary><ol><li>Tap a day to see what is on it.</li><li>Add school dates such as registration and fees deadlines with the form.</li><li>Your exams and assignments appear on the calendar automatically.</li></ol><a href="#guide" data-gstep="g-dash">See the picture guide</a></details>
 <div class="cols">
 <div>
 <div class="card">
@@ -682,6 +719,7 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 </section>
 
 <section class="view" id="v-cards" aria-labelledby="h-cards" hidden>
+<details class="qh"><summary>How to use this page</summary><ol><li>Save your notes for a course.</li><li>Tap <b>Make flashcards</b> under a note.</li><li>Tap <b>Show answer</b>, then <b>I knew it</b> or <b>I didn't know it</b>.</li></ol><a href="#guide" data-gstep="g-cards">See the picture guide</a></details>
 <div class="cols">
 <div>
 <div class="card">
@@ -726,6 +764,7 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 </section>
 
 <section class="view" id="v-quiz" aria-labelledby="h-quiz" hidden>
+<details class="qh"><summary>How to use this page</summary><ol><li>Choose a course and how many questions.</li><li>Tap <b>Start quiz</b> and pick an answer for each question.</li><li>You need at least 4 flashcards first.</li></ol><a href="#guide" data-gstep="g-cards">See the picture guide</a></details>
 <div class="cols">
 <div>
 <div class="card">
@@ -869,6 +908,7 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 </section>
 
 <section class="view" id="v-courses" aria-labelledby="h-courses" hidden>
+<details class="qh"><summary>How to use this page</summary><ol><li>Tap <b>Bring them in here</b> to add courses you typed elsewhere, or add one with the form.</li><li>Tap a course to see its grade, attendance, notes, assignments and exam.</li><li>Use the buttons inside a course to add notes, exams or assignments for it.</li></ol><a href="#guide" data-gstep="g-cgpa">See the picture guide</a></details>
 <div class="cols">
 <div>
 <div class="card">
@@ -969,6 +1009,52 @@ details.prior summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 <p class="note" id="rvLast"></p>
 </div>
 </div>
+</div>
+</section>
+
+<section class="view" id="v-guide" aria-labelledby="h-guide" hidden>
+<div class="card gintro">
+<h1 id="h-guide" class="h1s">How to use CampusMate</h1>
+<p class="sub">A 2-minute guide with pictures. Follow the steps in order, or jump to the tool you need. Every page also has a <b>"How to use this page"</b> box at the top.</p>
+<div class="gjump" role="navigation" aria-label="Jump to a step">
+<button type="button" data-gto="g-start">Set up</button><button type="button" data-gto="g-menu">Menu</button><button type="button" data-gto="g-cgpa">CGPA</button><button type="button" data-gto="g-tt">Timetable</button><button type="button" data-gto="g-att">Attendance</button><button type="button" data-gto="g-exam">Exams</button><button type="button" data-gto="g-cards">Flashcards</button><button type="button" data-gto="g-money">Money</button><button type="button" data-gto="g-dash">Dashboard</button><button type="button" data-gto="g-buddy">Study buddy</button><button type="button" data-gto="g-data">Save your data</button>
+</div>
+</div>
+<ol class="gsteps">
+<li class="gstep" id="g-start"><div class="gtxt"><span class="gn">1</span><h2>Set up in a few seconds</h2><ol class="gl"><li>Type your first name (optional).</li><li>Choose <b>University</b> or <b>Polytechnic</b>. This sets the right grading scale.</li><li>Pick what you want to do first, then tap <b>Get started</b>.</li></ol><p class="gtip">You can change all of this later in <b>Settings</b>.</p></div><figure class="gimg"><img data-gimg="01-start" alt="The welcome box: first name, University or Polytechnic, and what to do first" width="480" height="720" loading="lazy" decoding="async"></figure></li>
+
+<li class="gstep" id="g-menu"><div class="gtxt"><span class="gn">2</span><h2>Find your way around</h2><ol class="gl"><li>Use the bar at the bottom: <b>Dashboard</b>, <b>Academics</b>, <b>Study</b>, <b>Finance</b>.</li><li>Tap <b>More</b> for the AI Study Buddy, Resources (scholarships, CV) and Settings.</li><li>Inside each section, the round buttons at the top switch between its pages, for example CGPA, Timetable and Attendance.</li></ol><p class="gtip">On a computer, the same sections are in the menu at the top.</p></div><figure class="gimg"><img data-gimg="14-menu" alt="The bottom bar with Dashboard, Academics, Study, Finance and More, and the More menu open" width="480" height="720" loading="lazy" decoding="async"></figure></li>
+
+<li class="gstep" id="g-cgpa"><div class="gtxt"><span class="gn">3</span><h2>Calculate your GPA and CGPA</h2><ol class="gl"><li>Go to <b>Academics</b>, then <b>CGPA</b>.</li><li>For each course, type the <b>course code</b>, the <b>units</b>, and choose your <b>grade</b>. Tap <b>+ Add course</b> for more.</li><li>Tap <b>+ Add semester</b> for your next semester. Your GPA, CGPA and class of degree update as you type.</li></ol><p class="gtip">Not sure? Tap <b>Try an example</b> to see it filled in, then clear it and add your own.</p><a class="btn" href="#cgpa">Open CGPA</a></div><figure class="gimg"><img data-gimg="02-cgpa" alt="CGPA calculator with courses, units and grades filled in" width="480" height="720" loading="lazy" decoding="async"><img data-gimg="03-cgpa-result" alt="Semester progress showing GPA 4.14 and 4.55 and CGPA 4.32" width="480" height="323" loading="lazy" decoding="async"></figure></li>
+
+<li class="gstep" id="g-tt"><div class="gtxt"><span class="gn">4</span><h2>Add your lecture timetable</h2><ol class="gl"><li>Go to <b>Academics</b>, then <b>Timetable</b>.</li><li>Enter the course code, day, start time and end time, then tap <b>+ Add class</b>.</li><li>Add each lecture once. Today's lectures then show on your Dashboard every day.</li></ol><a class="btn" href="#tt">Open Timetable</a></div><figure class="gimg"><img data-gimg="04-timetable" alt="Class timetable form: course code, day, venue, start and end time" width="480" height="638" loading="lazy" decoding="async"></figure></li>
+
+<li class="gstep" id="g-att"><div class="gtxt"><span class="gn">5</span><h2>Track your attendance</h2><ol class="gl"><li>Go to <b>Academics</b>, then <b>Attendance</b>.</li><li>Enter the minimum attendance your school requires, for example 75.</li><li>Each day, tap <b>Attended</b> or <b>Missed</b> for your lectures. CampusMate shows your percentage and warns you before you fall too low.</li></ol><a class="btn" href="#att">Open Attendance</a></div><figure class="gimg"><img data-gimg="05-attendance" alt="Attendance for three courses with percentages and warnings" width="480" height="720" loading="lazy" decoding="async"></figure></li>
+
+<li class="gstep" id="g-exam"><div class="gtxt"><span class="gn">6</span><h2>Plan for your exams</h2><ol class="gl"><li>Go to <b>Study</b>, then <b>Exam planner</b>.</li><li>Add each exam with its date and time, then tap <b>+ Add exam</b>.</li><li>Open <b>Topics</b> under an exam and add what you must read. CampusMate counts down and plans what to read each day. Tick topics as you finish them.</li></ol><a class="btn" href="#study">Open Exam planner</a></div><figure class="gimg"><img data-gimg="06-exams" alt="Exam timetable form and an exam card showing 3 days to go" width="480" height="720" loading="lazy" decoding="async"></figure></li>
+
+<li class="gstep" id="g-cards"><div class="gtxt"><span class="gn">7</span><h2>Revise with notes and flashcards</h2><ol class="gl"><li>Go to <b>Study</b>, then <b>Notes and flashcards</b>, and save your notes for a course.</li><li>Tap <b>Make flashcards</b> under a note. Writing one fact per line as "Term: meaning" works best.</li><li>Tap <b>Show answer</b>, then tell CampusMate whether you knew it. Try <b>Practice quiz</b> to test yourself.</li></ol><a class="btn" href="#cards">Open Flashcards</a></div><figure class="gimg"><img data-gimg="08-flashcards" alt="A flashcard asking What is Photosynthesis with a Show answer button" width="480" height="619" loading="lazy" decoding="async"></figure></li>
+
+<li class="gstep" id="g-money"><div class="gtxt"><span class="gn">8</span><h2>Make your allowance last</h2><ol class="gl"><li>Go to <b>Finance</b>.</li><li>Enter your <b>allowance</b> and the <b>date of your next allowance</b>. Add fixed costs like transport and data.</li><li>Log what you spend. CampusMate tells you how much you can safely spend each day.</li></ol><a class="btn" href="#budget">Open Finance</a></div><figure class="gimg"><img data-gimg="09-finance" alt="Allowance planner with allowance, next allowance date and fixed costs" width="480" height="720" loading="lazy" decoding="async"></figure></li>
+
+<li class="gstep" id="g-dash"><div class="gtxt"><span class="gn">9</span><h2>Check your Dashboard every day</h2><ol class="gl"><li>The <b>Dashboard</b> shows your CGPA, today's lectures, deadlines, money and reminders in one place.</li><li>Use the quick buttons to add an assignment, a lecture, an exam or spending in one tap.</li></ol><a class="btn" href="#dash">Open Dashboard</a></div><figure class="gimg"><img data-gimg="10-quick" alt="Six quick buttons: Add assignment, Add lecture, Add exam, Record spending, Add notes, Ask AI Study Buddy" width="480" height="268" loading="lazy" decoding="async"></figure></li>
+
+<li class="gstep" id="g-buddy"><div class="gtxt"><span class="gn">10</span><h2>Ask the study buddy</h2><ol class="gl"><li>Tap <b>Study buddy</b> at the bottom right of any page.</li><li>Type a question, or tap one of the suggested questions, such as "What is my CGPA?".</li></ol><button type="button" class="btn" data-openbuddy>Open the study buddy</button></div><figure class="gimg"><img data-gimg="12-buddy" alt="The study buddy chat window with suggested questions" width="480" height="720" loading="lazy" decoding="async"></figure></li>
+
+<li class="gstep" id="g-data"><div class="gtxt"><span class="gn">11</span><h2>Keep your data safe</h2><ol class="gl"><li>Everything is saved only on your phone. There is no account.</li><li>Before you change phones or clear Chrome, open <b>Settings</b>, then <b>About and your data</b>, and tap <b>Download backup file</b>.</li><li>On your new phone, use <b>Choose backup file</b> to restore everything.</li></ol><a class="btn" href="#data">Back up my data</a></div><figure class="gimg"><img data-gimg="13-backup" alt="Your data section with Download backup file and Restore buttons" width="480" height="720" loading="lazy" decoding="async"></figure></li>
+</ol>
+
+<div class="card">
+<h2>Put CampusMate on your home screen</h2>
+<ul class="rvl"><li><b>Android (Chrome):</b> tap ⋮ at the top right, then <b>Add to Home screen</b>.</li><li><b>iPhone (Safari):</b> tap the Share button, then <b>Add to Home Screen</b>.</li></ul>
+</div>
+<div class="card">
+<h2>Common questions</h2>
+<details class="iv"><summary>Do I need to sign up or pay?</summary><p>No. CampusMate is free and has no accounts.</p></details>
+<details class="iv"><summary>Where is my information saved?</summary><p>Only on your phone, in this browser. Nobody else can see it. Back it up if you change phones.</p></details>
+<details class="iv"><summary>I added the wrong thing. How do I fix it?</summary><p>Every item has an <b>Edit</b> button or an <b>×</b> to remove it. CampusMate asks before deleting anything important.</p></details>
+<details class="iv"><summary>My grading scale is different</summary><p>Tap <b>Custom</b> at the top of the page to use your school's own scale.</p></details>
+<details class="iv"><summary>I'm still confused</summary><p>Ask the study buddy, or message John on <a href="https://wa.me/2349030581984" target="_blank" rel="noopener">WhatsApp</a>.</p></details>
 </div>
 </section>
 </main>
@@ -1254,6 +1340,7 @@ select.in{appearance:auto}
 <div class="och" role="radiogroup" aria-label="School type"><button type="button" role="radio" data-sc="uni" aria-checked="true">University</button><button type="button" role="radio" data-sc="poly" aria-checked="false">Polytechnic</button><button type="button" role="radio" data-sc="custom" aria-checked="false">My school's own scale</button></div>
 <p class="ol">What would you like to do first?</p>
 <div class="och" role="radiogroup" aria-label="First tool"><button type="button" role="radio" data-go="cgpa" aria-checked="true">Check my CGPA</button><button type="button" role="radio" data-go="budget" aria-checked="false">Plan my allowance</button><button type="button" role="radio" data-go="study" aria-checked="false">Plan for exams</button><button type="button" role="radio" data-go="tasks" aria-checked="false">Track assignments</button></div>
+<p class="note" style="margin:14px 0 0">New here? <button type="button" class="linkb" id="onbGuide">See how CampusMate works</button></p>
 <div class="btns" style="justify-content:flex-end;margin-top:16px"><button type="button" class="btn ghost" id="onbSkip">Skip</button><button type="button" class="btn solid" id="onbGo">Get started</button></div>
 </div></div>
 <div class="dlg" id="dlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP"><div><h3 id="dlgT">Are you sure?</h3><p id="dlgP"></p><div class="btns"><button type="button" class="btn" id="dlgNo">Cancel</button><button type="button" class="btn danger" id="dlgYes">Delete</button></div></div></div>

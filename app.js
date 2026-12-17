@@ -362,8 +362,8 @@ cb.addEventListener('click',()=>openC(true));$('cx').addEventListener('click',()
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('onb').hidden)closeOnb('');else if(!$('dlg').hidden)closeDlg(false);else if(!cw.hidden)openC(false)}});
 
 /* ===== navigation ===== */
-const VIEWS=['home','dash','cgpa','budget','study','tasks','tt','about','privacy','att','cal','cards','quiz','opps','career','set','courses','rem','review'];
-const ALIAS={contact:'about',faq:'about',creator:'about',store:'about',why:'home',data:'about',academics:'cgpa',finance:'budget',resources:'opps',settings:'set',profile:'set',reminders:'rem',rate:'review',reviews:'review',feedback:'review',attendance:'att',calendar:'cal',flashcards:'cards',notes:'cards',scholarships:'opps'};
+const VIEWS=['home','dash','cgpa','budget','study','tasks','tt','about','privacy','att','cal','cards','quiz','opps','career','set','courses','rem','review','guide'];
+const ALIAS={contact:'about',faq:'about',creator:'about',store:'about',why:'home',data:'about',academics:'cgpa',finance:'budget',resources:'opps',settings:'set',profile:'set',reminders:'rem',rate:'review',help:'guide',howto:'guide',tutorial:'guide',reviews:'review',feedback:'review',attendance:'att',calendar:'cal',flashcards:'cards',notes:'cards',scholarships:'opps'};
 const hasData=()=>!!S&&(S.sems.some(m=>m.c.some(c=>c.u||c.g))||num(S.prior.cg)>0||num(S.bud.allow)>0||S.exams.length>0||S.tasks.length>0||S.tt.length>0||hasX());
 let curView='';
 function route(){const h=location.hash.slice(1);let target=ALIAS[h]||h;if(!VIEWS.includes(target))target=hasData()?'dash':'home';
@@ -488,7 +488,7 @@ function renderDash(){
  const soonT=S.tasks.filter(a=>a.st!=='Completed'&&!isOver(a)&&daysTo(a.d)!==null&&daysTo(a.d)<=1);if(soonT.length)R.push(['warn',`Due soon: ${soonT.map(a=>a.ti).slice(0,2).join(', ')}.`]);
  const soonE=up.filter(e=>e.dl<=2);if(soonE.length)R.push(['warn',`Exam${soonE.length>1?'s':''} coming up: ${soonE.map(e=>e.c+(e.dl===0?' today':e.dl===1?' tomorrow':' in 2 days')).join(', ')}.`]);
  document.querySelectorAll('#bWarn .msg').forEach(m=>R.push([m.classList.contains('bad')?'bad':'warn',m.textContent]));
- dashX(R);rvNudge(R);
+ dashX(R);rvNudge(R);guideCta();
  if(!hasData())R.push(['info','Welcome to CampusMate. Start by adding your courses in CGPA, your allowance in Finance, or your exams in Study. Everything you add shows up here.']);
  $('dRem').innerHTML=R.map(x=>`<div class="msg ${x[0]}">${esc(x[1])}</div>`).join('');renderStreak();
 }
@@ -572,7 +572,7 @@ function pickIn(box,btn){box.querySelectorAll('button').forEach(b=>b.setAttribut
 document.querySelectorAll('#onb .och').forEach(box=>box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickIn(box,b)}));
 function openOnb(){$('onbName').value=S.name||'';$('onb').hidden=false;setTimeout(()=>$('onbName').focus(),50)}
 function closeOnb(go){S.onb=true;save();$('onb').hidden=true;if(go){if(location.hash==='#'+go)route();else location.hash='#'+go}}
-$('onbSkip').addEventListener('click',()=>closeOnb(''));
+$('onbSkip').addEventListener('click',()=>closeOnb(''));$('onbGuide').addEventListener('click',()=>closeOnb('guide'));
 $('onbGo').addEventListener('click',()=>{S.name=$('onbName').value.trim().slice(0,24);$('uName').value=S.name;
  const sc=document.querySelector('#onb [data-sc][aria-checked="true"]').dataset.sc,go=document.querySelector('#onb [data-go][aria-checked="true"]').dataset.go;
  if(sc!==S.scale)setScale(sc);closeOnb(go)});
@@ -607,7 +607,7 @@ function fixX(o,st){st=st||{};
  o.apps=arr(st.apps).filter(x=>x&&x.org).slice(-200).map(x=>({id:x.id||uid(),org:str(x.org,60),role:str(x.role,60),ty:APTY.includes(x.ty)?x.ty:'Other',st:APST.includes(x.st)?x.st:'Planning',d:okD(x.d)?x.d:'',link:/^https:\/\/[^\s"'<>]+$/.test(x.link||'')?str(x.link,200):''}));
  const cv=st.cv&&typeof st.cv==='object'?st.cv:{};o.cv={};['name','phone','email','loc','sum','edu','exp','skills','ach','ref'].forEach(k=>o.cv[k]=str(cv[k],1500));
  const iv=st.iv&&typeof st.iv==='object'?st.iv:{};o.iv={};for(const k in iv)if(/^q\d{1,2}$/.test(k))o.iv[k]=str(iv[k],1500);
- const rv=st.rv&&typeof st.rv==='object'?st.rv:{};o.rv={last:okD(rv.last)?rv.last:'',stars:[1,2,3,4,5].includes(rv.stars)?rv.stars:0};o.rvq=arr(st.rvq).filter(q=>q&&[1,2,3,4,5].includes(q.stars)).slice(-1);
+ const rv=st.rv&&typeof st.rv==='object'?st.rv:{};o.rv={last:okD(rv.last)?rv.last:'',stars:[1,2,3,4,5].includes(rv.stars)?rv.stars:0};o.gseen=!!st.gseen;const hs=st.hs&&typeof st.hs==='object'?st.hs:{};o.hs={};for(const k in hs)if(/^[a-z]{2,8}$/.test(k)&&hs[k])o.hs[k]=1;o.rvq=arr(st.rvq).filter(q=>q&&[1,2,3,4,5].includes(q.stars)).slice(-1);
  return o}
 const hasX=()=>!!S&&((S.courses&&S.courses.length)||(S.att&&S.att.rec.length)||S.cal.length||S.notes.length||S.cards.length||S.goals.length||S.apps.length);
 
@@ -615,12 +615,12 @@ const hasX=()=>!!S&&((S.courses&&S.courses.length)||(S.att&&S.att.rec.length)||S
 const GRP={acad:[['cgpa','CGPA'],['courses','My courses'],['tt','Timetable'],['att','Attendance'],['cal','Calendar'],['rem','Reminders'],['tasks','Assignments']],
  study:[['study','Exam planner'],['cards','Notes and flashcards'],['quiz','Practice quiz']],
  res:[['opps','Opportunities'],['career','Career toolkit']],
- set:[['set','Profile and settings'],['review','Rate CampusMate'],['about','About and your data'],['privacy','Privacy']]};
+ set:[['guide','How to use'],['set','Profile and settings'],['review','Rate CampusMate'],['about','About and your data'],['privacy','Privacy']]};
 const groupOf=v=>v==='budget'?'fin':v==='home'||v==='dash'?v:(Object.keys(GRP).find(g=>GRP[g].some(x=>x[0]===v))||'');
 function afterRoute(target){const g=groupOf(target);
  document.querySelectorAll('nav.tabs a[data-g],.bnav a[data-g]').forEach(a=>{if(a.dataset.g===g)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const sn=$('subnav'),L=GRP[g];if(L){sn.innerHTML=L.map(x=>`<a href="#${x[0]}"${x[0]===target?' aria-current="page"':''}>${esc(x[1])}</a>`).join('');sn.hidden=false;try{sn.querySelector('[aria-current]').scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}else{sn.hidden=true;sn.innerHTML=''}
- const R={review:renderReview,home:loadHomeReviews,courses:renderCourses,rem:renderRem,att:renderAtt,cal:renderCal,cards:renderCards,quiz:renderQuizSetup,opps:renderOpps,career:renderCareer,set:renderSet};if(R[target])R[target]();
+ const R={guide:renderGuide,review:renderReview,home:loadHomeReviews,courses:renderCourses,rem:renderRem,att:renderAtt,cal:renderCal,cards:renderCards,quiz:renderQuizSetup,opps:renderOpps,career:renderCareer,set:renderSet};if(R[target])R[target]();qhSync(target);
  const ttl={home:'CampusMate',dash:'Dashboard'};const lab=(L||[]).find(x=>x[0]===target);document.title=(lab?lab[1]:ttl[target]||({budget:'Finance'})[target]||'CampusMate')+(target==='home'?': student toolkit':' · CampusMate')}
 const more=$('more');
 const openMore=o=>{more.hidden=!o;if(o)more.querySelector('a,button').focus();else $('bMore').focus()};
@@ -1050,6 +1050,19 @@ async function loadHomeReviews(){if(rvHomeLoaded||!REVIEW_URL)return;rvHomeLoade
  $('hmRevList').innerHTML=L.map(v=>`<figure class="hm-q"><div class="st" aria-label="${v.stars} out of 5 stars">${'★'.repeat(v.stars)}${'☆'.repeat(5-v.stars)}</div><blockquote>${esc(v.comment)}</blockquote><figcaption>${esc(v.name)}${v.level?', '+esc(v.level):''}${v.school?', '+esc(v.school):''}</figcaption></figure>`).join('');$('hmRev').hidden=false}catch(x){}}
 KB.unshift([/review|rate campusmate|feedback|suggest(ion)?|improve campusmate/,()=>['Thank you! Tap Settings, then Rate CampusMate, to give stars and tell John what to improve.',['Rate CampusMate','#review']]]);
 function rvNudge(R){if(!S.rv.last&&Object.keys(S.sd||{}).length>=5)R.push(['info','Is CampusMate helping you? Rate it in Settings, under Rate CampusMate.'])}
+const GIMG={"01-start":"guide-01-start.webp","14-menu":"guide-14-menu.webp","02-cgpa":"guide-02-cgpa.webp","03-cgpa-result":"guide-03-cgpa-result.webp","04-timetable":"guide-04-timetable.webp","05-attendance":"guide-05-attendance.webp","06-exams":"guide-06-exams.webp","08-flashcards":"guide-08-flashcards.webp","09-finance":"guide-09-finance.webp","10-quick":"guide-10-quick.webp","12-buddy":"guide-12-buddy.webp","13-backup":"guide-13-backup.webp"};
+
+/* ================= CampusMate v2.3: how-to-use guide and page help ================= */
+function loadGuideImgs(){document.querySelectorAll('img[data-gimg]:not([src])').forEach(i=>{const u=GIMG[i.dataset.gimg];if(u)i.src=u})}
+function renderGuide(){loadGuideImgs();if(!S.gseen){S.gseen=true;save()}}
+const gScroll=id=>{const el=$(id);if(!el)return;try{el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}catch(x){el.scrollIntoView()}const h=el.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gto]');if(b){e.preventDefault();gScroll(b.dataset.gto);return}
+ const a=e.target.closest('[data-gstep]');if(a){const id=a.dataset.gstep;setTimeout(()=>gScroll(id),180)}});
+function qhSync(v){const d=document.querySelector(`#v-${v} details.qh`);if(!d)return;d.open=!S.hs[v]}
+document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLElement)||!d.classList.contains('qh'))return;const v=(d.closest('.view')||{}).id;if(!v)return;const k=v.slice(2);if(!d.open&&!S.hs[k]){S.hs[k]=1;save()}},true);
+function guideCta(){const c=$('gCta');if(c)c.hidden=!!S.gseen}
+$('gCtaX')?.addEventListener('click',()=>{S.gseen=true;save();guideCta()});
+KB.unshift([/how (do|to|can) (i |we )?use|confus|don.?t (really )?(know|understand) how|tutorial|guide|help me use|how does (it|this|campusmate) work/,()=>['Open the picture guide: it shows each tool step by step in about 2 minutes. Every page also has a "How to use this page" box at the top.',['Open the guide','#guide']]]);
 
 /* boot + migration */
 function migrate(st){const b=blank();if(!st||!Array.isArray(st.sems))return b;
